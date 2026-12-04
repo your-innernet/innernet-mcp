@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/icon.png" alt="innernet" width="96" height="96"></p>
+<p align="center"><img src=".claude-plugin/icon.png" alt="innernet" width="96" height="96"></p>
 
 # innernet
 
