@@ -1,5 +1,3 @@
-<p align="center"><img src=".claude-plugin/icon.png" alt="innernet" width="96" height="96"></p>
-
 # innernet
 
 the memory your AI tools share. innernet keeps one versioned memory for every
