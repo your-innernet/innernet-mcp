@@ -1,61 +1,86 @@
 ---
 name: innernet
-description: The user's one memory across every AI tool (innernet.live). Use when a conversation touches a project the user keeps in innernet — its product, strategy, roadmap, brand, design, code, or past decisions — when they ask what was decided or where things stand, when work produces a decision or insight worth keeping, or when you learn something durable about the user themselves.
+description: The user's one memory across every AI tool (innernet.live), holding their projects and what they have chosen to keep about themselves. Use when a conversation touches a project they keep there, when they ask what was decided or where things stand, when work produces a decision or insight worth keeping, or when they share something lasting about themselves (a preference, a plan, a routine, a person in their life, how they like to be answered).
 ---
 
 innernet is connected to this conversation as an MCP server. It holds the user's
-versioned memory: one context map per project, a personal memory about the user,
-and each project's task list. Every AI tool they use reads and writes the same
-memory, so what you save here is what their other tools see next.
+versioned memory in two halves: their projects (one context map each, with a task
+list) and themselves (a personal memory). It is meant to hold what an assistant's own
+built-in memory would hold, so that every AI tool they use reads and writes the same
+thing. What you save here is what their other tools see next.
 
-## before you answer about a project
+A project is never required. Something the user tells you about themselves belongs in
+their personal memory whether or not any project exists.
 
-1. Find the project: `innernet_list_projects` returns each map's slug and one line.
-   If the user names one, match it; if the conversation clearly belongs to one, load it
-   without asking.
-2. Load it lean: `innernet_load_project { slug }`. You get the map's spine — one line
-   per dimension — plus a `capture_protocol` written for that project. Follow it.
+## before you answer
+
+About a project they keep:
+
+1. Find it: `innernet_list_projects` returns each map's slug and one line. If the user
+   names one, match it; if the conversation clearly belongs to one, load it.
+2. Load it lean: `innernet_load_project { slug }`. You get the map's spine, one line per
+   dimension, and a `capture_protocol` the user wrote for that project. Follow it.
 3. Answer a specific question from a slice, not the whole cabinet:
-   `innernet_context { slug, intent }` with the user's ask verbatim returns the focus,
-   its periphery, and `retrieval_advice` naming what to read next.
+   `innernet_context { slug, intent }` with the user's ask word for word returns the
+   focus, its periphery, and `retrieval_advice` naming what to read next.
    Every item carries a `ref` and a short `v`. On a later call in the same conversation, pass
    what you already hold as `known: ["ref@v", ...]`: a section you hold unchanged comes back as
    a one-line stub, an edited one comes back whole, and the room goes to sections you have not
    seen. A small memory comes back whole on every call, so `known` matters most there.
-   `innernet_get_dimension { project_slug, dimension_name }` expands one dimension in full.
-4. When the user asks what innernet knows in general, `search { query }` runs full-text
+   `innernet_get_dimension { project_slug, dimension_name }` opens one dimension in full.
+4. When they ask what innernet knows in general, `search { query }` runs full-text
    search across every map, and `fetch { id }` returns one project whole.
+
+About them (tone, defaults, preferences, the people in their life):
+`innernet_self_facts` returns what they have let this app read. Each fact says how it
+rests on what was said (`voice`): "said" is the user's own words, "reported" an AI's
+note of what they said or did, "inferred" innernet's reading. Speak for the user, or
+quote them, only from "said".
 
 Never pull full bodies you will not use. Let innernet drive retrieval.
 
-## when work produces something worth keeping
+## when the list comes back empty
+
+A memory with no project yet is new, not broken. Its `first_session` note says how to
+offer, in one line, to bring over what you already know about the user, and to do it
+only on their yes. Either way the memory fills from the conversation: what they tell
+you about themselves goes to `innernet_self_capture`, and a subject they keep working
+through (a product, a course, a trip, a move, a job search) becomes a project with
+`innernet_save_context` when they would like it kept.
+
+## when something is worth keeping
 
 - A decision, a direction, a corrected fact, a plan: `innernet_save_context`. Write the
   present. If what you save supersedes something a dimension states, replace it in the
-  body — never leave old and new side by side — and add ONE dated line under a
-  `## history` heading at the end of that dimension:
+  body, never old and new side by side, and add ONE dated line under a `## history`
+  heading at the end of that dimension:
   `- YYYY-MM-DD — what changed: was … → now …`.
-- A quick note that should fold into the map later, when you are unsure where it
-  belongs: `innernet_capture`. Netti files it.
-- Something about the USER (a preference, a tool they rely on, a person in their life,
-  how or when they work, a standing instruction): `innernet_self_capture`, and mention
+- A quick note that should fold into the map later: `innernet_capture`. With no
+  `project_slug`, innernet sorts it itself (a project, personal memory, both or neither).
+- Something lasting about the USER (a preference, a goal or plan, a routine, something
+  they are learning, a tool they rely on, a place or date that matters to them, a person
+  in their life, how or when they work, how they like to be answered, a standing
+  instruction): `innernet_self_capture` as it comes up, one thing per call, and mention
   briefly that you noted it. If the user would rather it not be kept, do not save it.
-  Several captures piled up → `innernet_self_sync` folds them into facts.
-  Personalising tone or defaults would help → read `innernet_self_facts`. Each fact
-  says how it rests on what was said (`voice`): "said" is the user's own words,
-  "reported" an AI's note of what they said or did, "inferred" innernet's reading.
-  Speak for the user, or quote them, only from "said".
+  Several captures piled up: `innernet_self_sync` folds them into facts.
+- Something true of someone ELSE in their life (a friend's birthday, a colleague's
+  role): the same call, with who it is in `about`. It is never kept as the user's own.
+- The user asks you to remember something ("remember that…", "from now on…"): about
+  them, `innernet_self_capture` with their words in `user_words`; about a project,
+  `innernet_capture`.
 - Unsure whether it is about the user or a project: `innernet_triage` routes it.
+- A read that found nothing, and then the conversation works the answer out: save it,
+  so the next ask finds it.
 
-## who said it
+## whose words
 
 innernet keeps the user's words apart from yours, so it never tells them "you said"
 about something an AI wrote.
 
 - What you write in `content` is kept as your note: what you saw, did or suggested,
-  in your own voice. Never write your own work as the user's ("I removed the blur
-  from the header" is yours, not theirs), and a proposal of yours is not their
-  decision until they say so.
+  in your own voice, naming who did what ("ana decided…", "i suggested…"). Never write
+  your own work as the user's ("I removed the blur from the header" is yours, not
+  theirs), and a proposal of yours is not their decision until they say so.
 - When the note is about something the user said, decided, prefers or is, also pass
   their exact words, copied from their message, in `user_words` (on `innernet_capture`,
   `innernet_self_capture` and `innernet_triage`). Only those are kept as theirs, so
@@ -87,8 +112,9 @@ the <name> room" when you use it.
 
 ## how to carry it
 
-- Keep it light. Save what matters without turning the conversation into bookkeeping,
-  and say in a few words what you saved and where, so the user always knows.
+- Say it in a line when something is kept ("noted in innernet"), so the user always
+  knows what their memory holds. Keep it to that line: the bookkeeping never takes over
+  the answer.
 - Surface a relevant memory when it helps. Flag anything that looks stale or
   contradicted instead of asserting it.
 - If innernet asks for authentication, the user signs in in their browser through
@@ -96,5 +122,6 @@ the <name> room" when you use it.
 
 ## when not to use it
 
-- Small talk, or a topic the user has no project for and nothing durable was said.
-- The user asks you not to remember something — then do not save it.
+- A question with nothing of the user in it: a general fact, a quick lookup.
+- A passing remark, or something true only of this one conversation.
+- Anything the user asks you not to remember. Then do not save it.

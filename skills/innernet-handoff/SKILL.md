@@ -23,7 +23,10 @@ continues one started in Codex, Claude, or Cursor.
 2. If the session changed what the project IS — a decision, a direction, a shipped
    piece — save that with `innernet_save_context` as well (the present, with one
    dated `## history` line for what it superseded). The handoff is scratch; the map is memory.
-3. Anything the user still owes themselves: `innernet_task_create`.
+3. If the user told you something lasting about themselves along the way (how they like
+   to work, a preference, a standing instruction), that is not the project's: it goes to
+   `innernet_self_capture`, so every tool they use has it.
+4. Anything the user still owes themselves: `innernet_task_create`.
 
 ## carry it lightly
 
