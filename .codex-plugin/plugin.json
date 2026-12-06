@@ -1,6 +1,6 @@
 {
   "name": "innernet",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "description": "one versioned memory for your projects and for you, read and written over MCP.",
   "author": {
     "name": "innernet",
@@ -36,9 +36,9 @@
     "privacyPolicyURL": "https://innernet.live/privacy",
     "termsOfServiceURL": "https://innernet.live/terms",
     "defaultPrompt": [
+      "bring my memories from here into innernet: what you know about me and my work",
       "load my innernet project context",
-      "what did we decide about pricing? check innernet",
-      "find an innernet community skill for this task"
+      "what did we decide about pricing? check innernet"
     ],
     "brandColor": "#1A1A1A",
     "composerIcon": "./assets/icon.png",
