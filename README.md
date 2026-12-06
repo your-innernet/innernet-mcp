@@ -83,6 +83,7 @@ an api key into a chat — the sign-in handles it.
 
 try:
 
+- "bring my memories from here into innernet: what you know about me and my work"
 - "load my innernet project context"
 - "what did we decide about pricing? check innernet"
 - "where did I leave off?"
