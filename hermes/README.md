@@ -1,24 +1,24 @@
-# innernet for Hermes Agent
+# innernet
 
-the memory your AI tools share. innernet keeps one versioned memory for every
-project you work on and for you, and every tool you connect (Claude, ChatGPT,
-Cursor, Grok, Hermes, any MCP client) reads and writes that same memory. what
-you decide in one of them, the next one knows.
+innernet keeps one versioned memory of your projects and of you: what you are building, what you decided and why, and what is in motion. Every AI tool you connect reads and writes the same memory, so a conversation in Hermes can pick up where another tool left off.
 
-this package brings that memory into Hermes: the innernet MCP server and two
-skills, `innernet:innernet` (find the project, load it, answer from what
-matters, save decisions back) and `innernet:innernet-handoff` (where you left
-off, and a note for the next session).
+This is the package for Hermes Agent.
 
-## install
+## What is inside
+
+- **The innernet connector.** A remote server run by innernet at innernet.live. You sign in once, in your browser, on innernet's own page.
+- **The innernet skill.** Finds the project you are talking about, answers from the part of the memory that matters, and saves decisions back when they are worth keeping.
+- **The innernet-handoff skill.** Tells you where you left off, and leaves a short note for next time when you wrap up.
+
+You need a free innernet account.
+
+## Install
 
 ```
 hermes plugins install innernet
 ```
 
-then turn on the sign-in. a portable package cannot ask for OAuth on its own,
-so add the server to `~/.hermes/config.yaml` under `mcp_servers` (an entry
-there wins over the package's own copy):
+Then turn on the sign-in. A portable package cannot ask for it on its own, so add the server to `~/.hermes/config.yaml` (an entry there wins over the package's own copy):
 
 ```yaml
 mcp_servers:
@@ -27,36 +27,52 @@ mcp_servers:
     auth: oauth
 ```
 
-and sign in once:
+And sign in once:
 
 ```
 hermes mcp login innernet
 ```
 
-your browser opens innernet's own sign-in page. you need a free account at
-[innernet.live](https://innernet.live). never paste an api key into a chat:
-the sign-in handles it, and Hermes keeps and refreshes the token.
+## What the connector's tools can do
 
-try: "load my innernet project context", "what did we decide about pricing?
-check innernet", "where did I leave off?", "hand off: save my progress".
+**Read.** Your projects, their tasks and handoff notes, the personal memory you let Hermes see, and the shared rooms you belong to.
 
-## what it does, plainly
+**Save.** Project pages, notes, tasks, handoff notes, documents and facts about you. When you ask to bring your memory over, Hermes sends what it already knows about you, and you see what moved in. Saves are versioned, and you can edit or delete them in innernet.
 
-- hosted only. the package is configuration and two markdown skills: no
-  scripts, hooks, background processes, telemetry or self-update.
-- every tool call goes to one place, `https://innernet.live/api/mcp`. Hermes
-  sends what a call carries (a project name, your question, or the text you
-  ask it to save) and innernet returns what your memory holds. innernet never
-  reads Hermes's own memory, sessions or files.
-- some tools write: saving context, capturing a note, writing a handoff,
-  updating a task, forgetting something you ask it to forget. every write lands
-  in your innernet account, versioned, and you can read, edit or delete it on
-  your dashboard.
-- personal memory is gated by the disclosure levels you set; private facts are
-  never returned to an AI.
-- inside innernet, a few model providers do work on what you saved (named in
-  the privacy policy): https://innernet.live/privacy · terms:
-  https://innernet.live/terms
+**Delete.** A single memory, a page or a whole project, for good. innernet first shows exactly what would go, and deletes only after you confirm. Merging a branch replaces pages in the project it is merged into.
 
-every app innernet works in, with the shortest way into each:
-https://innernet.live/docs/everywhere
+**Publish.** When you ask, a skill you wrote, or one you found, goes on innernet's public community page, where anyone can read and copy it. For someone else's skill, innernet may email its author to say it is there. You can take a skill down again.
+
+**Change access.** Make, change or remove your own AI agents, set how much of your memory each one may read, and create or revoke their access. Wider access waits for your yes on innernet's site.
+
+**Share.** What you add to a shared room is seen by the people in that room.
+
+The tools do not send messages for you, make payments, or buy anything.
+
+## Skills from the community
+
+You can ask Hermes to look for a skill on innernet's public community. It gets descriptions and links, not the skills themselves. You read a skill on its page and choose there whether to add it to your innernet.
+
+## Your data
+
+- The package runs nothing on your computer. It is configuration and two text files.
+- Everything goes to innernet.live and nowhere else from Hermes. A request carries a project name, your question, or the text being saved. innernet does not read Hermes's own memory, your chat history or your files.
+- Inside innernet, a few model providers work on what you saved, to sort it and to find the parts that answer a question. The privacy policy names each one and what it sees.
+- Private facts are held back unless you clear them for Hermes in innernet.
+- Export everything at any time.
+
+## Try it
+
+- "Load my innernet project context."
+- "What did we decide about pricing? Check innernet."
+- "Where did I leave off?"
+- "Wrap up and save my progress."
+
+## Links
+
+- [Documentation](https://innernet.live/docs/connect)
+- [Privacy policy](https://innernet.live/privacy)
+- [Terms](https://innernet.live/terms)
+- Support: yours@innernet.live
+
+MIT licensed.
