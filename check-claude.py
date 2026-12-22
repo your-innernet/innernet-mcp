@@ -43,6 +43,12 @@ for f in sorted(ALLOWED & files):
         for u in re.findall(r"https?://\S+", bare):
             bad.append(f"{f}: a link that is not [text](https://innernet.live/…): {u}")
 
+# 1.4.8 was refused on 2026-12-22: any text change is refused while a skill holds one of these
+for f in sorted(x for x in ALLOWED & files if x.startswith("skills/")):
+    text = (root / f).read_text()
+    for m in re.finditer(r"https?://\S+|\b[\w-]+\.(?:live|com|io|dev|org|net)\b|\]\(|\b(?:download|install)\w*", text, re.I):
+        bad.append(f"{f}:{text.count(chr(10), 0, m.start()) + 1}: a web address, link or download word in a skill: {m.group(0)!r}")
+
 plugin = json.loads((root / ".claude-plugin/plugin.json").read_text())
 if plugin.get("name") != "innernet" or not re.fullmatch(r"\d+\.\d+\.\d+", plugin.get("version", "")):
     bad.append("plugin.json: name must be innernet and version x.y.z")
