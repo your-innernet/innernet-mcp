@@ -1,6 +1,6 @@
 **Read.** Your projects, their tasks and handoff notes, the personal memory you let {{host}} see, and the shared rooms you belong to.
 
-**Save.** Project pages, notes, tasks, handoff notes, documents and facts about you. When you ask to bring your memory over, {{host}} sends what it already knows about you, and you see what moved in. Saves are versioned, and you can edit or delete them in innernet.
+**Save.** Project pages, notes, tasks, handoff notes, documents and facts about you. When you ask to bring your memory over, {{host}} sends what it remembers of you, and you see what moved in. Saves are versioned, and you can edit or delete them in innernet.
 
 **Delete.** A single memory, a page or a whole project, for good. innernet first shows exactly what would go, and deletes only after you confirm. Merging a branch replaces pages in the project it is merged into.
 
