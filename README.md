@@ -1,142 +1,57 @@
 # innernet
 
-the memory your AI tools share. innernet keeps one versioned memory for every
-project you work on and for you — what you're building, what you decided and
-why, what's in motion — and every tool you connect (Claude, ChatGPT, Codex,
-Cursor, any MCP client) reads and writes that same memory. open a project in
-Claude and the conversation picks up where your other tools left off.
+innernet keeps one versioned memory of your projects and of you: what you are building, what you decided and why, and what is in motion. Every AI tool you connect reads and writes the same memory, so a conversation in Claude can pick up where another tool left off.
 
-this plugin brings that memory into your AI tool: the innernet connector plus two
-skills that tell the assistant when and how to use it.
+This plugin connects Claude to that memory. It has one connector and two skills.
 
-## what's inside
+## What is inside
 
-- **innernet connector** — the remote MCP server at `https://innernet.live/api/mcp`.
-  you sign in once through innernet's own OAuth page in your browser.
-- **innernet skill** — find the project you're talking about, load it, answer
-  from the part of the memory that matters, save decisions back, keep the
-  project's task list current, read the rooms you share with other people, move
-  your memory in from this assistant or export all of it, and remember durable
-  things about you that you choose to share.
-- **innernet-handoff skill** — "where did I leave off?" at the start of a
-  session, and a short handoff note at the end, so the next tool continues.
+- **The innernet connector.** A remote server run by innernet at innernet.live. You sign in once, in your browser, on innernet's own page.
+- **The innernet skill.** Finds the project you are talking about, answers from the part of the memory that matters, and saves decisions back when they are worth keeping.
+- **The innernet-handoff skill.** Tells you where you left off, and leaves a short note for next time when you wrap up.
 
-## use it
+You need a free innernet account.
 
-one repo, every host. the same connector and the same two skills, packaged for each:
+## What the connector's tools can do
 
-**claude.ai · cowork** — customize → plugins → add, then connect innernet from
-the plugin's connectors tab and sign in.
+**Read.** Your projects, their tasks and handoff notes, the personal memory you let Claude see, and the shared rooms you belong to.
 
-**claude code**
+**Save.** Project pages, notes, tasks, handoff notes, documents and facts about you. When you ask to bring your memory over, Claude sends what it already knows about you, and you see what moved in. Saves are versioned, and you can edit or delete them in innernet.
 
-```
-/plugin marketplace add your-innernet/innernet-mcp
-/plugin install innernet@innernet
-```
+**Delete.** A single memory, a page or a whole project, for good. innernet first shows exactly what would go, and deletes only after you confirm. Merging a branch replaces pages in the project it is merged into.
 
-**codex**
+**Publish.** When you ask, a skill you wrote, or one you found, goes on innernet's public community page, where anyone can read and copy it. For someone else's skill, innernet may email its author to say it is there. You can take a skill down again.
 
-```
-codex plugin marketplace add your-innernet/innernet-mcp
-codex plugin add innernet@innernet
-```
+**Change access.** Make, change or remove your own AI agents, set how much of your memory each one may read, and create or revoke their access. Wider access waits for your yes on innernet's site.
 
-**cursor** — install innernet from the cursor marketplace, or add this repo as a plugin.
+**Share.** What you add to a shared room is seen by the people in that room.
 
-**grok bot** — grok bot installs plugins from the cursor marketplace, so the same
-listing is one press there. without it, ask your bot: *add the custom MCP server
-innernet at https://innernet.live/api/mcp*, press connect on the card it shows,
-and sign in.
+The tools do not send messages for you, make payments, or buy anything.
 
-**grok · perplexity · le chat** — add a custom connector (grok.com/connectors,
-perplexity's plugins, le chat's connectors) and paste `https://innernet.live/api/mcp`.
+## Skills from the community
 
-**hermes agent** — `hermes plugins install innernet` (the hermes plugin catalog),
-then add the server to `~/.hermes/config.yaml` with `auth: oauth` and run
-`hermes mcp login innernet`. the hermes package lives on the
-[`hermes` branch](https://github.com/your-innernet/innernet-mcp/tree/hermes/hermes),
-kept apart from `main` so the claude directory scans only the claude plugin.
+You can ask Claude to look for a skill on innernet's public community. It gets descriptions and links, not the skills themselves. You read a skill on its page and choose there whether to add it to your innernet.
 
-**openclaw**
+## Your data
 
-```
-openclaw mcp set innernet '{"url":"https://innernet.live/api/mcp","transport":"streamable-http","auth":"oauth"}'
-openclaw mcp login innernet
-```
+- The plugin runs nothing on your computer. It is two text files and one connector.
+- Everything goes to innernet.live and nowhere else from Claude. A request carries a project name, your question, or the text being saved. innernet does not read Claude's own memory, your chat history or your files.
+- Inside innernet, a few model providers work on what you saved, to sort it and to find the parts that answer a question. The privacy policy names each one and what it sees.
+- Private facts are held back unless you clear them for Claude in innernet.
+- Export everything at any time.
 
-**gemini cli**
+## Try it
 
-```
-gemini extensions install https://github.com/your-innernet/innernet-mcp
-```
+- "Load my innernet project context."
+- "What did we decide about pricing? Check innernet."
+- "Where did I leave off?"
+- "Wrap up and save my progress."
 
-**any other MCP client** — add the remote server `https://innernet.live/api/mcp`.
-it is listed in the official MCP registry as `live.innernet/innernet`.
+## Links
 
-every app, with the shortest way into each: https://innernet.live/docs/everywhere
-
-you need a free account at [innernet.live](https://innernet.live). never paste
-an api key into a chat — the sign-in handles it.
-
-try:
-
-- "load my innernet project context"
-- "what did we decide about pricing? check innernet"
-- "where did I leave off?"
-- "hand off — save my progress"
-
-## what's in the repo
-
-| file | read by |
-|---|---|
-| `.claude-plugin/` | Claude (directory, Claude Code marketplace) |
-| `.codex-plugin/` · `.agents/plugins/marketplace.json` | Codex · ChatGPT plugins |
-| `.cursor-plugin/` | Cursor marketplace · Grok Bot |
-| `gemini-extension.json` · `GEMINI.md` | Gemini CLI extensions |
-| `server.json` | the official MCP registry |
-| `.mcp.json` · `skills/` | shared by all of them |
-
-## data
-
-- the plugin runs nothing on your machine: no scripts, hooks, or local servers.
-  it is two markdown skills and one connector entry.
-- the only destination is innernet.live. Claude sends the connector what a
-  tool call carries — a project name, your question, or the text you ask it to
-  save — and innernet returns what your memory holds. innernet never reads
-  Claude's own memory, chat history, or files. when you ask to bring your memory
-  over, Claude sends what it already knows about you, and you see what moved in.
-- inside innernet, a few model providers do work on what you saved: Anthropic writes and
-  folds, DeepInfra makes the embeddings retrieval uses, and TypeSafe's decision model,
-  reached through OpenRouter with zero data retention, picks which saved sections answer an
-  ask and sorts captures. the privacy policy names each one and what it sees.
-- saves are written to your innernet account, versioned, and visible on your
-  dashboard; you can edit or delete any of it there. personal memory is gated
-  by disclosure levels you set, and private facts are never returned to an AI.
-- tools that change data ask before running, and the skills tell Claude to say
-  what it saved.
-
-privacy policy — https://innernet.live/privacy · terms — https://innernet.live/terms
-
-## releasing
-
-every push to `main` is a new version for the plugin directories, so each one raises
-`version` in all four plugin manifests (claude, codex, cursor, gemini) together.
-the hermes package is released from the `hermes` branch (subdir `hermes/`, skills copied
-from `main`); the hermes catalog pins an exact commit, so after a hermes release bump `sha`
-in `plugin-catalog/innernet.yaml` on NousResearch/hermes-agent with a new PR.
-the checker lives on the `tools` branch, so this folder holds only what the claude
-directory accepts from an unverified org (markdown, text, json, yaml, png). ci runs
-`python3 .tools/check.py --root=.` on every push: the manifests parse, the versions agree,
-every url is `https://innernet.live/api/mcp`, the listing fits each directory's caps,
-and the skills name only tools the live server serves.
-
-`server.json` is the official MCP registry entry. its `version` follows the server's
-own `serverInfo.version`; when that moves, raise it here and run
-`publish-registry.sh` from the `tools` branch in this checkout (it signs in with the innernet.live domain key).
-
-## support
-
-docs — https://innernet.live/docs/connect · email — yours@innernet.live
+- [Documentation](https://innernet.live/docs/connect)
+- [Privacy policy](https://innernet.live/privacy)
+- [Terms](https://innernet.live/terms)
+- Support: yours@innernet.live
 
 MIT licensed.
