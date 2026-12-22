@@ -22,7 +22,7 @@ gemini extensions install https://github.com/your-innernet/innernet-mcp --ref ge
 
 **Read.** Your projects, their tasks and handoff notes, the personal memory you let Gemini see, and the shared rooms you belong to.
 
-**Save.** Project pages, notes, tasks, handoff notes, documents and facts about you. When you ask to bring your memory over, Gemini sends what it already knows about you, and you see what moved in. Saves are versioned, and you can edit or delete them in innernet.
+**Save.** Project pages, notes, tasks, handoff notes, documents and facts about you. When you ask to bring your memory over, Gemini sends what it remembers of you, and you see what moved in. Saves are versioned, and you can edit or delete them in innernet.
 
 **Delete.** A single memory, a page or a whole project, for good. innernet first shows exactly what would go, and deletes only after you confirm. Merging a branch replaces pages in the project it is merged into.
 
@@ -41,7 +41,7 @@ You can ask Gemini to look for a skill on innernet's public community. It gets d
 ## Your data
 
 - The extension runs nothing on your computer. It is a few text files and one connector.
-- Everything goes to innernet.live and nowhere else from Gemini. A request carries a project name, your question, or the text being saved. innernet does not read Gemini's own memory, your chat history or your files.
+- Everything goes to innernet.live and nowhere else from Gemini. A request carries a project name, your question, or the text being saved. innernet cannot open Gemini's memory, your chat history or your files by itself. If you ask to bring your memory over, Gemini writes out what it remembers of you, which can include earlier chats.
 - Inside innernet, a few model providers work on what you saved, to sort it and to find the parts that answer a question. The privacy policy names each one and what it sees.
 - Private facts are held back unless you clear them for Gemini in innernet.
 - Export everything at any time.
