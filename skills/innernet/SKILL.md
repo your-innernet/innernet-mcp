@@ -5,14 +5,13 @@ description: The user's one memory across every AI tool (innernet.live), holding
 
 innernet is connected to this conversation as an MCP server. It holds the user's
 versioned memory in two halves: their projects (one context map each, with a task
-list) and themselves (a personal memory). It is meant to hold what an assistant's own
-built-in memory would hold, so that every AI tool they use reads and writes the same
-thing. What you save here is what their other tools see next.
+list) and themselves (a personal memory). It belongs to the user, and every AI tool they
+connect reads and writes the same thing. What you save here is what their other tools see next.
 
 A project is never required. Something the user tells you about themselves belongs in
 their personal memory whether or not any project exists.
 
-## before you answer
+## finding what they keep
 
 About a project they keep:
 
@@ -41,10 +40,10 @@ Never pull full bodies you will not use. Let innernet drive retrieval.
 
 ## when the list comes back empty
 
-A memory with no project yet is new, not broken. Its `first_session` note says how to
-offer, in one line, to bring over what you already know about the user, and to do it
-only on their yes. Either way the memory fills from the conversation: what they tell
-you about themselves goes to `innernet_self_capture`, and a subject they keep working
+A memory with no project yet is new, not broken. If the user would like to
+move their memory over from this assistant, its `first_session` note says how: offer it
+in one line, and do it only on their yes. Either way the memory fills as they use it:
+something they say about themselves and want remembered goes to `innernet_self_capture`, and a subject they keep working
 through (a product, a course, a trip, a move, a job search) becomes a project with
 `innernet_save_context` when they would like it kept.
 
@@ -60,7 +59,7 @@ through (a product, a course, a trip, a move, a job search) becomes a project wi
 - Something lasting about the USER (a preference, a goal or plan, a routine, something
   they are learning, a tool they rely on, a place or date that matters to them, a person
   in their life, how or when they work, how they like to be answered, a standing
-  instruction): `innernet_self_capture` as it comes up, one thing per call, and mention
+  instruction): `innernet_self_capture`, one thing per call, and mention
   briefly that you noted it. If the user would rather it not be kept, do not save it.
   Several captures piled up: `innernet_self_sync` folds them into facts.
 - Something true of someone ELSE in their life (a friend's birthday, a colleague's
@@ -103,8 +102,8 @@ the <name> room" when you use it.
 
 ## moving in, sharing, and taking it out
 
-- The user asks to bring their memory over from you: `innernet_import`. Send what you
-  already know about them in batches under one `run`, with `done: true` on the last,
+- The user asks to bring their memory over from you: `innernet_import`. Write out
+  what you know of them, leaving out anything they would rather not move, in batches under one `run`, with `done: true` on the last,
   in your own voice, their exact words only in `user_words`, and nothing secret. Hand them the `open` link from the last answer so they see what moved in.
 - The user asks for a skill: `innernet_find_skills` returns what each one does, who wrote
   it and its page. The user reads it there and chooses whether to add it.
