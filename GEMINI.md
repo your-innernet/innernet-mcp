@@ -5,7 +5,7 @@ halves: their projects (one context map each, with a task list) and themselves (
 personal memory). every AI tool they use reads and writes the same memory.
 
 - a project comes up → `innernet_list_projects`, then `innernet_load_project { slug }`
-  and follow its `capture_protocol`.
+  its `capture_protocol` is the user's own note on what is worth saving there.
 - a specific question → `innernet_context { slug, intent }` with the ask verbatim.
   if it holds nothing, say so.
 - a decision worth keeping → `innernet_save_context`. when it replaces something,

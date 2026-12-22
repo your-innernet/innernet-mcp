@@ -3,17 +3,27 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   manifests:
     runs-on: ubuntu-latest
     steps:
+      # every branch, so the platform branches can be compared with main
       - uses: actions/checkout@v4
-      # the checker lives on the tools branch, so the plugin folder holds only
-      # what the claude directory accepts (markdown, text, json, yaml, images)
+        with:
+          fetch-depth: 0
+      # the checkers live on the tools branch, so main holds only the package
       - uses: actions/checkout@v4
         with:
           ref: tools
           path: .tools
       - run: python3 .tools/check.py --root=.
+      # every platform's branch must build from this commit and pass its own rules
+      - run: python3 .tools/platforms.py build --source=HEAD
+      # and once a day: none has fallen behind
+      - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 .tools/platforms.py status --source=HEAD

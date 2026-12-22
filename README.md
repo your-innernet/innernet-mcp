@@ -20,8 +20,8 @@ skills that tell the assistant when and how to use it.
   project's task list current, read the rooms you share with other people, move
   your memory in from this assistant or export all of it, and remember durable
   things about you that you choose to share.
-- **innernet-handoff skill** — "where did I leave off?" at the start of a
-  session, and a short handoff note at the end, so the next tool continues.
+- **innernet-handoff skill** — "where did I leave off?", and a short handoff note when
+  you wrap up, so the next tool continues.
 
 ## use it
 
@@ -57,8 +57,7 @@ perplexity's plugins, le chat's connectors) and paste `https://innernet.live/api
 **hermes agent** — `hermes plugins install innernet` (the hermes plugin catalog),
 then add the server to `~/.hermes/config.yaml` with `auth: oauth` and run
 `hermes mcp login innernet`. the hermes package lives on the
-[`hermes` branch](https://github.com/your-innernet/innernet-mcp/tree/hermes/hermes),
-kept apart from `main` so the claude directory scans only the claude plugin.
+[`hermes` branch](https://github.com/your-innernet/innernet-mcp/tree/hermes/hermes).
 
 **openclaw**
 
@@ -88,16 +87,35 @@ try:
 - "where did I leave off?"
 - "hand off — save my progress"
 
-## what's in the repo
+## what its tools can do
 
-| file | read by |
-|---|---|
-| `.claude-plugin/` | Claude (directory, Claude Code marketplace) |
-| `.codex-plugin/` · `.agents/plugins/marketplace.json` | Codex · ChatGPT plugins |
-| `.cursor-plugin/` | Cursor marketplace · Grok Bot |
-| `gemini-extension.json` · `GEMINI.md` | Gemini CLI extensions |
-| `server.json` | the official MCP registry |
-| `.mcp.json` · `skills/` | shared by all of them |
+- **read** your projects, tasks, handoff notes, the personal memory you let a tool see, and the rooms you belong to.
+- **save** pages, notes, tasks, documents and facts about you. saves are versioned.
+- **delete** a memory, a page or a whole project, for good, after showing what would go and only on your yes.
+- **publish**, when you ask, a skill to innernet's public community page. for someone else's skill, innernet may
+  email its author. you can take it down again.
+- **change access**: make, change or remove your own agents, set what each may read, make or revoke their keys.
+- **share**: what you add to a shared room is seen by its members.
+
+it does not send messages for you, make payments or buy anything. a community skill is something you read on its
+page and add yourself; an assistant gets its description and link, never its text.
+
+## one source, one branch per platform
+
+`main` is the source: the version, the skills, the connector and every manifest. each platform reads a branch of
+its own, built from `main` and never edited by hand, so a change for one directory cannot break another.
+
+| branch | read by | what differs |
+|---|---|---|
+| `main` | Codex, Cursor and Gemini installs straight from this repo; the MCP registry (`server.json`) | everything, for every host |
+| `claude` | Claude's directory | six files, plain words, no commands, no images |
+| `chatgpt` | the package uploaded to the ChatGPT directory | the listing's own package name, no screenshots |
+| `cursor` | Cursor marketplace · Grok Bot | the Cursor manifest only |
+| `gemini` | Gemini CLI extensions | the Gemini manifest only |
+| `hermes` | the Hermes plugin catalog, pinned to one commit | the package sits in `hermes/` |
+| `muse` | nobody installs it: Meta's Muse reviews the live server | the connector entry and its words |
+
+every platform signs in to the same live server, `https://innernet.live/api/mcp`, so the tools are the same everywhere.
 
 ## data
 
@@ -122,20 +140,15 @@ privacy policy — https://innernet.live/privacy · terms — https://innernet.l
 
 ## releasing
 
-every push to `main` is a new version for the plugin directories, so each one raises
-`version` in all four plugin manifests (claude, codex, cursor, gemini) together.
-the hermes package is released from the `hermes` branch (subdir `hermes/`, skills copied
-from `main`); the hermes catalog pins an exact commit, so after a hermes release bump `sha`
-in `plugin-catalog/innernet.yaml` on NousResearch/hermes-agent with a new PR.
-the checker lives on the `tools` branch, so this folder holds only what the claude
-directory accepts from an unverified org (markdown, text, json, yaml, png). ci runs
-`python3 .tools/check.py --root=.` on every push: the manifests parse, the versions agree,
-every url is `https://innernet.live/api/mcp`, the listing fits each directory's caps,
-and the skills name only tools the live server serves.
+1. raise `version` in all four manifests on `main` (claude, codex, cursor, gemini) in one pull request.
+2. from a clone, with the `tools` branch checked out beside it: `python3 tools/platforms.py release --push`.
+   it builds all six branches, checks each against its platform's rules, and adds one commit to each.
+3. each directory then has its own last step: Claude picks the branch up by itself, ChatGPT takes a package made
+   from `chatgpt`, Hermes takes a pull request that moves its pinned commit, the registry takes `publish-registry.sh`.
 
-`server.json` is the official MCP registry entry. its `version` follows the server's
-own `serverInfo.version`; when that moves, raise it here and run
-`publish-registry.sh` from the `tools` branch in this checkout (it signs in with the innernet.live domain key).
+what differs per platform lives on the `tools` branch: `platforms.py`, `platforms/<name>.md`, and
+`platforms/shared/` for the words said to everyone. ci builds all six on every change to `main`, and once a day
+checks that no branch has fallen behind.
 
 ## support
 

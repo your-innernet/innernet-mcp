@@ -1,6 +1,6 @@
 ---
 name: innernet-handoff
-description: Pick up where the last session left off, and leave the next one a note. Use at the start of work on a project the user keeps in innernet, when they ask "where did I leave off", and at the end of a working session or when they say "hand off", "wrap up", or "save my progress".
+description: Pick up where the last session left off, and leave the next one a note. Use when the user asks "where did I leave off" or wants to pick a project back up, and when they say "hand off", "wrap up", or "save my progress".
 ---
 
 Every innernet project has a handoff channel: a short, living "where I left off"
@@ -8,14 +8,14 @@ note, distinct from the project's maintained status. It is written by whichever
 tool worked last and read by whichever tool works next — so a session started here
 continues one started in Codex, Claude, or Cursor.
 
-## at the start of a session
+## when they pick work back up
 
 1. `innernet_list_projects` → the slug (or use the one the user names).
 2. `innernet_handoff_read { project_slug }` and present it back to the user in chat, as
    "where you left off" — do not read it silently. Then continue from there.
 3. If the note names open work, offer to pick it up.
 
-## at the end of a session (or on "hand off" / "wrap up")
+## when they hand off or wrap up
 
 1. `innernet_handoff_write { project_slug, document }` — rewrite the note with THIS session's
    working context: what shipped, what is next, gotchas. Keep the template header
@@ -31,5 +31,5 @@ continues one started in Codex, Claude, or Cursor.
 ## carry it lightly
 
 Reproduce the note in chat when reading it. When you write it, say so in one line.
-If innernet asks for authentication, the user signs in in their browser through the
-plugin's connection. Never ask them to paste an API key or token into the chat.
+If innernet asks for sign-in, the user does it in their browser, on innernet's own page.
+Nothing secret belongs in the chat: never ask the user to paste a key there.
