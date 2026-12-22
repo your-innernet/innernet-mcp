@@ -7,7 +7,8 @@ only what the claude directory accepts (markdown, text, json, yaml, images).
   `python3 .tools/check.py --root=.` (pass `--offline` to skip the live tool list).
 - `publish-registry.sh` — publishes `server.json` to the official MCP registry.
   run it from a `main` checkout: `bash path/to/publish-registry.sh .`
-- `check-claude.py` — the contract of the `claude` branch, the one Anthropic's directory
-  reads: six files, plain words, no commands, no other host's files. run it from a
-  `claude` checkout before every push there: `python3 path/to/check-claude.py --root=.`
-  the skills, manifest and connector on that branch are the same files as on `main`.
+- `platforms.py` — builds one branch per platform from `main`: claude, chatgpt, cursor, gemini, hermes, muse.
+  `build` checks them all and touches nothing, `status` says which are behind, `release --push` adds one commit
+  to each. never edit a platform branch by hand: change `main`, or `platforms/<name>.md`, or `platforms/shared/`.
+- `check-claude.py` — what the `claude` branch may hold, by the words of Anthropic's own review: six files, plain
+  words, no commands. `platforms.py` runs it.

@@ -4,7 +4,7 @@ the review of 1.4.4 (2026-12-10) refused files for other hosts, install commands
 managers, variables, and settings-file names, in any file. so that branch carries six files
 and plain words, and nothing else. run from its checkout, or pass --root=<path>.
 """
-import json, pathlib, re, subprocess, sys
+import json, pathlib, re, sys
 
 root = pathlib.Path(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--root=")), ".")).resolve()
 URL = "https://innernet.live/api/mcp"
@@ -12,7 +12,7 @@ ALLOWED = {".claude-plugin/plugin.json", ".mcp.json", "LICENSE", "README.md",
            "skills/innernet/SKILL.md", "skills/innernet-handoff/SKILL.md"}
 bad = []
 
-files = set(filter(None, subprocess.check_output(["git", "-C", str(root), "ls-files"], text=True).split("\n")))
+files = {str(p.relative_to(root)) for p in root.rglob("*") if p.is_file() and ".git" not in p.relative_to(root).parts[:1]}
 if files != ALLOWED:
     bad.append(f"files: extra {sorted(files - ALLOWED)}, missing {sorted(ALLOWED - files)}")
 

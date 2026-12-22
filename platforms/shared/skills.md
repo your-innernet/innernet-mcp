@@ -1,0 +1,1 @@
+You can ask {{host}} to look for a skill on innernet's public community. It gets descriptions and links, not the skills themselves. You read a skill on its page and choose there whether to add it to your innernet.

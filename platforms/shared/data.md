@@ -1,0 +1,4 @@
+- Everything goes to innernet.live and nowhere else from {{host}}. A request carries a project name, your question, or the text being saved. innernet does not read {{host}}'s own memory, your chat history or your files.
+- Inside innernet, a few model providers work on what you saved, to sort it and to find the parts that answer a question. The privacy policy names each one and what it sees.
+- Private facts are held back unless you clear them for {{host}} in innernet.
+- Export everything at any time.
