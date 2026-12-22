@@ -1,6 +1,6 @@
 ---
 name: innernet
-description: The user's one memory across every AI tool (innernet.live), holding their projects and what they have chosen to keep about themselves. Use when a conversation touches a project they keep there, when they ask what was decided or where things stand, when work produces a decision or insight worth keeping, or when they share something lasting about themselves (a preference, a plan, a routine, a person in their life, how they like to be answered).
+description: The user's one memory across every AI tool, holding their projects and what they have chosen to keep about themselves. Use when a conversation touches a project they keep there, when they ask what was decided or where things stand, when work produces a decision or insight worth keeping, or when they share something lasting about themselves (a preference, a plan, a routine, a person in their life, how they like to be answered).
 ---
 
 innernet is connected to this conversation as an MCP server. It holds the user's
@@ -112,7 +112,8 @@ the <name> room" when you use it.
 - The user asks to delete something: `innernet_forget` and `innernet_forget_project` show
   what would go first. Show the user, and confirm only on their yes. There is no undo.
 - The user asks to export, back up or take their memory elsewhere: `innernet_export`
-  returns the archive's index and where to download the whole of it. It changes nothing.
+  returns the archive's index and where the user gets the whole of it in innernet. It
+  changes nothing.
 
 ## how to carry it
 
