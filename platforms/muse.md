@@ -2,7 +2,7 @@
 
 innernet keeps one versioned memory of your projects and of you: what you are building, what you decided and why, and what is in motion. Every AI tool you connect reads and writes the same memory, so a conversation in Muse can pick up where another tool left off.
 
-This branch is the record of what Meta's Muse was given. Muse takes innernet as a connector, not a package: it reviews the live server, so there is nothing here to install.
+This branch holds innernet's connector entry and its words for Meta's Muse. Muse takes a connector, not a package: it reviews the live server, so there is nothing here to install.
 
 ## What is inside
 

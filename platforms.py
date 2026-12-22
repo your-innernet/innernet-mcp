@@ -76,7 +76,7 @@ PLATFORMS = {
     "cursor": {"host": "Cursor", "copy": [".cursor-plugin/plugin.json", ".mcp.json", *SKILLS, "assets/icon.png"]},
     "gemini": {"host": "Gemini", "copy": ["gemini-extension.json", "GEMINI.md", *SKILLS]},
     "hermes": {"host": "Hermes", "copy": [], "make": hermes_files, "readme_also": "hermes/README.md"},
-    # a connector, not a package: the branch is the record of what was submitted
+    # a connector, not a package: the branch holds its entry and its words
     "muse": {"host": "Muse", "copy": [".mcp.json"]},
 }
 
