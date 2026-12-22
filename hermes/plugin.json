@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "innernet",
-  "version": "1.4.7",
+  "version": "1.4.8",
   "description": "one memory for every AI tool. connects the hosted innernet memory over remote MCP with a one-time browser sign-in: load a project's context, answer from what was decided before, save new decisions back, and pick up where the last tool left off.",
   "author": {
     "name": "innernet",
