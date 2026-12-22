@@ -123,9 +123,10 @@ every platform signs in to the same live server, `https://innernet.live/api/mcp`
   it is two markdown skills and one connector entry.
 - the only destination is innernet.live. Claude sends the connector what a
   tool call carries — a project name, your question, or the text you ask it to
-  save — and innernet returns what your memory holds. innernet never reads
-  Claude's own memory, chat history, or files. when you ask to bring your memory
-  over, Claude sends what it already knows about you, and you see what moved in.
+  save — and innernet returns what your memory holds. innernet cannot open
+  Claude's memory, your chat history or your files by itself. when you ask to bring
+  your memory over, Claude writes out what it remembers of you, which can include
+  earlier chats, and you see what moved in.
 - inside innernet, a few model providers do work on what you saved: Anthropic writes and
   folds, DeepInfra makes the embeddings retrieval uses, and TypeSafe's decision model,
   reached through OpenRouter with zero data retention, picks which saved sections answer an
